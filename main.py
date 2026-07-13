@@ -10,7 +10,6 @@ from backend.modules.Filters import Filters
 from backend.modules.Statistics import Statistics 
 from backend.modules.Print import Print
 from backend.modules.Records import RecordBackend
-
 if __name__ == "__main__":
 
     app = QGuiApplication(sys.argv)
