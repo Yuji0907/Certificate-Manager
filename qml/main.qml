@@ -99,6 +99,7 @@ ApplicationWindow {
                             YTable {
                                 visible: candidatesBackend.stat.candidatesCount > 0 
                                 anchors.fill: parent
+                                detailLoader:detailLoader
                                 // contentWidth:contentWidth
                             }
                         }
@@ -112,7 +113,7 @@ ApplicationWindow {
             }
             Loader {
                 anchors.fill: parent
-                id : candidateLoader
+                id : detailLoader
             }
 
 

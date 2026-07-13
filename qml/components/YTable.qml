@@ -6,6 +6,9 @@ import "../theme"
 Column {
     width: parent.width
     height: parent.height
+    
+    property var detailLoader
+
     property int margin: 10;
         anchors.margins: margin
         property int contentWidth: parseInt((parent.width-margin)/7);
@@ -64,7 +67,14 @@ Column {
                             text: display
                             color: Theme.current.text
                         }
+                        MouseArea {
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
 
+                                onDoubleClicked: {
+                                    detailLoader.setSource("../windows/CandidateDetails.qml")}
+                                    }
                         // Special "grounded" column
                         Rectangle {
                             visible: column === 1
