@@ -1,0 +1,2 @@
+python -m venv pyqt-env
+.\pyqt-env\Scripts\activate

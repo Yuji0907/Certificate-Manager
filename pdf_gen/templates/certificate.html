@@ -1,0 +1,21 @@
+{% for student in students %}
+<div class="certificate">
+
+    <div class="title">
+        Certificate
+    </div>
+
+    <div class="name">
+        {{ student.name }}
+    </div>
+
+    <div class="text" >
+        {{ student.course }}
+    </div>
+
+</div>
+
+{% if not loop.last %}
+<div style="page-break-after: always;  ;"></div>
+{% endif %}
+{% endfor %}

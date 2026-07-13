@@ -1,0 +1,14 @@
+# PDF files
+*.pdf
+
+# Excel files
+*.xlsx
+
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Optional database journal files
+*.db-journal
+*.sqlite-journal
