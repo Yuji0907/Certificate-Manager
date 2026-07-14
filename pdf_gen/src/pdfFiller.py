@@ -13,6 +13,10 @@ PARENT_DIR= os.path.dirname(CURRENT_DIR)
 TEMPLATES_PATH = os.path.join(PARENT_DIR,"templates") 
 OUTPUT_PATH = os.path.join(PARENT_DIR,"output") 
 FONTS_PATH = os.path.join(PARENT_DIR,"Fonts") 
+DOCUMENTS = Path.home() / "Documents"
+SAVE_DIR = os.path.join(DOCUMENTS,"pdfOutput")
+if  not os.path.exists(SAVE_DIR):
+    os.mkdir(SAVE_DIR)
 
 template_name  = "template02.pdf"
 
@@ -88,28 +92,33 @@ def create_certificate(data):
     return doc
 
 def fill_general_information(general_information):
+    print("fill general")
     global template
-    for field_name,rect in widgetsInfo:
-        if field_name in general_information:
-            template[0].insert_htmlbox(rect,html(general_information[field_name]),archive=archive)
+    for w in  template[0].widgets():
+        if w.field_name in general_information:
+            template[0].insert_htmlbox(w.rect,html(general_information[w.field_name]),archive=archive)
+            template[0].delete_widget(w)
+    print("finish fill general")
 
-def generate_certeficates(data,general_information,output_path=OUTPUT_PATH,callback=None):
+def generate_certeficates(data,general_information,output_path=SAVE_DIR,callback=None):
     
     fill_general_information(general_information)
     for item in data :
         value = item["num"]
-        temp= str(value) 
+        temp= "الرقم:"
+        temp+= str(value) 
         temp+= f"م.و.ح.م/م.ت.ت/"
         temp+= str(datetime.today().year) 
         item["num"] = temp
+    
     for i in range(0,len(data),4):
         sections = []
         for candidate in data[i:i+4]:
             sections.append( create_certificate(candidate))
         
         outFile.insert_pdf(merger.merge_fromList(sections))
-
-    outFile.save(os.path.join(output_path,"filled.pdf"),garbage=4,deflate=True, use_objstms=1)
+    today =datetime.today()
+    outFile.save(os.path.join(output_path,f"{today.strftime("%Y-%m-%d_%H-%M-%S")}.pdf"),garbage=4,deflate=True, use_objstms=1)
     # outFile.save(os.path.join(output_path,"filled.pdf"))
     if(callback):
         callback()

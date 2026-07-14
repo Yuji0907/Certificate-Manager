@@ -138,7 +138,8 @@ class Print(QObject):
         "leave_type":self.leaveType,  #<=====
         # "leave_type":"إجازة نهاية الأسبوع ",
         "school":"المدرسة الوطنية للحماية المدنية",
-		"today":today
+		"today":today,
+        "note":""
         }
         print(self.preped_data)
         self.SetPritnStatus()
