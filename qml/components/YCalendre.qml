@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import "../theme"
+// form dateTime import date
 Card {
     id:mainContainer
     property color surfaceCalender: '#00ffffff'
@@ -11,43 +12,52 @@ Card {
             property var dateTimeObj
             property var isranged: false
 
-                property var lowestDay: {
-                    if (isranged)
-                    {
-                        const [day, month, year]= dateTimeStart.date.split("/")
-                        return new Date(year, month - 1, day).getDate()
-                    }else {
+            property var lowestDay: {
+                if (isranged){
+                    const [day, month, year]= dateTimeStart.date.split("/")
+                    return new Date(year, month - 1, day).getDate()
+                }else {
                     return todaysDay()
                 }
             }
-            property var currentDate: {
 
-                if (dateTimeObj.date.startsWith("dd"))
-                    if (isranged)
-            {
-                const [day, month, year]= dateTimeStart.date.split("/")
-                return new Date(year, month - 1, day)
-            }else
-            return new Date()
+            property var currentDate: {
+            if (dateTimeObj.date.startsWith("dd"))
+                if (isranged)
+                {
+                    const [day, month, year]= dateTimeStart.date.split("/")
+                    return new Date(year, month - 1, day)
+                }else
+                    return new Date()
             else {
                 const [day, month, year]= dateTime.date.split("/")
                 return new Date(year, month - 1, day)
             }
-        }
+
+            }
+
         Component.onCompleted: {
             dateTime.date = `${currentDate.getDate()}/${ currentDate.getMonth()+1}/${currentDate.getFullYear()} `
         }
 
-        function daysInMonthCount (date)
-        {
+        function daysInMonthCount (date){
             return new Date(date.getFullYear(), date.getMonth()+1, 0).getDate()
         }
-        function getTheFirstDay(date)
-        {
+
+        function setMonth (num){
+            let [day, month, year]= [currentDate.getDate(), currentDate.getMonth()+num, currentDate.getFullYear()]
+
+            if(month < new Date().getMonth())
+                month= currentDate.getMonth()
+
+            currentDate = new Date(year,month,day)
+        }
+
+        function getTheFirstDay(date){
             return new Date(date.getFullYear(), date.getMonth(), 1).getDay()
         }
-        function todaysDay()
-        {
+
+        function todaysDay(){
             let today = new Date()
             console.log(today.getDate())
             return today.getDate()
@@ -62,24 +72,43 @@ Card {
             color:Theme.current.transparent
             Rectangle {
                 id : today
-                // anchors.margins: 10
                 width: parent.width
                 height: todayText.implicitHeight
-                // anchors.bottom: daysHeader.top
-
-                // color:"red"
                 color:Theme.current.transparent
-                Text {
-                    width: parent.width
-                    anchors.left: parent.left
-                    anchors.margins: 10
-                    id: todayText
-                    font.pixelSize: 18
-                    text: {
-                        const month = currentDate.toLocaleDateString(Qt.locale(), "MMMM")
-                        return `${month} ${currentDate.getFullYear()}`
-                    }
+                // color:"red"
+                Row{
+                        width: parent.width
+                        spacing:10
+                        // anchors.left: parent.left
+                    Text {
+                        width: parent.width /2
+                        // anchors.left: parent.left
+                        anchors.margins: 10
+                        id: todayText
+                        font.pixelSize: 18
+                        text: {
+                            const month = currentDate.toLocaleDateString(Qt.locale(), "MMMM")
+                            return `${month} ${currentDate.getFullYear()}`
+                        }
                 }
+                YButton{
+                    text:">"
+                    callback:()=>{
+                        console.log("next Month")
+                        setMonth(1)
+                    }
+                    enabled:true
+                }
+                YButton{
+                    text:"<"
+                    callback:()=>{
+                        console.log("prev Month")
+                        setMonth(-1)
+                    }
+                    enabled:true
+                }
+                }
+
 
             }
 
@@ -148,16 +177,11 @@ Card {
                                     onClicked: {
                                         console.log(index - startingDay +1)
                                         const selected = index - startingDay +1
-                                        // const lowestDay = isranged?currentDate:todaysDay()
-                                        if (selected<lowestDay)
+                                        const selected_date = new Date(currentDate.getFullYear(), currentDate.getMonth(), selected)
+                                        if (selected_date<currentDate)
                                             return
-                                        grid.selectedDay= selected < lowestDay?lowestDay:selected
+                                        grid.selectedDay= selected_date<currentDate?lowestDay:selected
                                         dateTime.date = `${selected}/${ currentDate.getMonth()+1}/${currentDate.getFullYear()} `
-
-
-                                        // onClicked: {
-                                        //   console.log("index")
-                                        // }
                                     }
                                 }
                             }
