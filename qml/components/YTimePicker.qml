@@ -39,7 +39,7 @@ Card {
         id : root
         property var timelist: {
             let list = []
-            let j = 8
+            let j = 6
             for (let i =1; i<48;i++ ) {
                 if (j >=24)
                     return list

@@ -232,11 +232,13 @@ class CandidateBackend(QObject):
             ;"""
             payload.append(int(value))
             rows = self.db.execute_query(query,payload) 
+            print("value")
+            print(value)
             print(rows)
-            # query = f" SELECT * FROM  candidates  WHERE id = ?" 
+            query = f" SELECT * FROM  candidates  WHERE id = ?" 
             self._candidates = rows
             self.candidatesChanged.emit()
-        elif isinstance(value,str):
+        elif isinstance(value,str): 
             query = f"""SELECT c.selected, c.id,c.name, g.name AS grade_name, s.section_number, c.grounded, (
                 SELECT COUNT(*)
                 FROM penalties p

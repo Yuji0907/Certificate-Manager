@@ -133,13 +133,15 @@ class Print(QObject):
         self.generalInformation  = {
         "start_date":self._dateTimeStart.date,
 		"start_time":self._dateTimeStart.time,
-		"end_date":self._dateTimeEnd.date,
+		# "end_date":"01/08/2026",
+		"end_date": self._dateTimeEnd.date,
 		"end_time":self._dateTimeEnd.time,
         "leave_type":self.leaveType,  #<=====
         # "leave_type":"إجازة نهاية الأسبوع ",
         "school":"المدرسة الوطنية للحماية المدنية",
 		"today":today,
-        "note":""
+        "note":"ملاحظة : الإلتحاق بالمدرسة الوطنية أيام الخميس والجمعة يكون على الساعة20:00 مساءا"
+        # "note":"ملاحظة :على المعني الإلتحاق بمكان إجرائه للتربص التطبيقي يوم 2026/08/02 على 08:00 صباحا"
         }
         print(self.preped_data)
         self.SetPritnStatus()

@@ -46,6 +46,8 @@ Item {
                     const pasedText =parseInt(text)
                     if (!isNaN(pasedText))
                     {
+                        console.log("pasedText")
+                        console.log(pasedText)
                         candidatesBackend.search(pasedText)
                     }
 

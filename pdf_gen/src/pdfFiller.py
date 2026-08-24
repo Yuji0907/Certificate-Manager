@@ -118,8 +118,10 @@ def generate_certeficates(data,general_information,output_path=SAVE_DIR,callback
         
         outFile.insert_pdf(merger.merge_fromList(sections))
     today =datetime.today()
-    outFile.save(os.path.join(output_path,f"{today.strftime("%Y-%m-%d_%H-%M-%S")}.pdf"),garbage=4,deflate=True, use_objstms=1)
+    outputFile_path = os.path.join(output_path,f"{today.strftime("%Y-%m-%d_%H-%M-%S")}.pdf")
+    outFile.save(outputFile_path,garbage=4,deflate=True, use_objstms=1)
     # outFile.save(os.path.join(output_path,"filled.pdf"))
+    os.startfile(outputFile_path)
     if(callback):
         callback()
 
