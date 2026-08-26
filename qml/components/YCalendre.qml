@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import "../theme"
+// import "../Assets/icons"
 // form dateTime import date
 Card {
     id:mainContainer
@@ -67,6 +68,7 @@ Card {
             id:calenderContainer
 
             anchors.fill: parent
+            // anchors.bottomMargin: 20
             anchors.margins: mainContainer.marginsValue
             // color:"red"
             color:Theme.current.transparent
@@ -91,22 +93,20 @@ Card {
                             return `${month} ${currentDate.getFullYear()}`
                         }
                 }
-                YButton{
-                    text:">"
-                    callback:()=>{
-                        console.log("next Month")
-                        setMonth(1)
-                    }
-                    enabled:true
-                }
-                YButton{
-                    text:"<"
-                    callback:()=>{
-                        console.log("prev Month")
+
+                YIcon{
+                    svgPath:"../../Assets/icons/circle-chevron-left-solid-full.svg"
+                        callback:()=>{
                         setMonth(-1)
                     }
-                    enabled:true
                 }
+                YIcon{
+                    svgPath:"../../Assets/icons/circle-chevron-right-solid-full.svg"
+                        callback:()=>{
+                        setMonth(1)
+                    }
+                }
+
                 }
 
 

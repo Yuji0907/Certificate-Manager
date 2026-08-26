@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>Assets/icons/circle-chevron-left-solid-full.svg</file>
+        <file>Assets/icons/circle-chevron-right-solid-full.svg</file>
+    </qresource>
+</RCC>

@@ -41,6 +41,7 @@ if __name__ == "__main__":
     engine.rootContext().setContextProperty("records", recordes)   
 
     qml_file = os.path.join(os.path.dirname(__file__), "qml", "main.qml") 
+    # qml_file = "snadBox.qml" 
     engine.load(QUrl.fromLocalFile(qml_file))
     
     if not engine.rootObjects():
