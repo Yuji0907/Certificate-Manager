@@ -38,7 +38,7 @@ widgetsInfo = [(w.field_name,w.rect)
                for w in template[0].widgets()]
 
 
-outFile = fitz.open()
+
 
 
 
@@ -100,8 +100,14 @@ def fill_general_information(general_information):
             template[0].delete_widget(w)
     print("finish fill general")
 
+outFile = fitz.open()
+def open_new_file():
+    global outFile
+    outFile = fitz.open()
+
 def generate_certeficates(data,general_information,output_path=SAVE_DIR,callback=None):
-    
+    global outFile
+    print(general_information)
     fill_general_information(general_information)
     for item in data :
         value = item["num"]

@@ -2,7 +2,7 @@ from db.data_base import Database
 from PySide6.QtCore import QObject, Signal, Property,Slot
 from datetime import datetime
 from backend.modules.DateTimePicker import DateTimePicker
-from pdf_gen.src.pdfFiller import generate_certeficates
+from pdf_gen.src.pdfFiller import generate_certeficates,open_new_file
 import threading
 import time
 class Print(QObject):
@@ -22,8 +22,9 @@ class Print(QObject):
         "grade":"grade01",
         "section":"01",
     }
-    preped_data = []
     generalInformation = {}
+    grouped_data = []
+    preped_data = []
     def __init__(self):
         self._dateTimeStart  = DateTimePicker()
         self._dateTimeEnd  = DateTimePicker()
@@ -126,14 +127,25 @@ class Print(QObject):
         self._printStatus = not self._printStatus
         self.printStatusChanged.emit()
         
+    @Slot()
+    def submitt(self) :
+        open_new_file()
+        self.SetPritnStatus()
+        # self.pdfGen_thread = threading.Thread(target=lambda:generate_certeficates(self.preped_data,callback=self.SetPritnStatus))
+        print(self.grouped_data)
+        for group in self.grouped_data:
+            preped_data =group[1]
+            generalInformation = group[0] 
+            self.pdfGen_thread = threading.Thread(target=lambda:generate_certeficates(preped_data,generalInformation,callback=self.SetPritnStatus))
+            self.pdfGen_thread.start()
+
     @Slot(list,int,int)
-    def submitt(self,candidates,numbering,exceptional) :
+    def add_group(self,candidates,numbering,exceptional) :
         self.prep_candidatesdata(candidates,numbering,exceptional)
         today = datetime.today().strftime("%d/%m/%Y")
         self.generalInformation  = {
         "start_date":self._dateTimeStart.date,
 		"start_time":self._dateTimeStart.time,
-		# "end_date":"01/08/2026",
 		"end_date": self._dateTimeEnd.date,
 		"end_time":self._dateTimeEnd.time,
         "leave_type":self.leaveType,  #<=====
@@ -144,11 +156,8 @@ class Print(QObject):
         # "note":"ملاحظة : الإلتحاق بالمدرسة الوطنية أيام الخميس والجمعة يكون على الساعة20:00 مساءا"
         # "note":"ملاحظة :على المعني الإلتحاق بمكان إجرائه للتربص التطبيقي يوم 2026/08/02 على 08:00 صباحا"
         }
-        print(self.preped_data)
-        self.SetPritnStatus()
-        # self.pdfGen_thread = threading.Thread(target=lambda:generate_certeficates(self.preped_data,callback=self.SetPritnStatus))
-        self.pdfGen_thread = threading.Thread(target=lambda:generate_certeficates(self.preped_data,self.generalInformation,callback=self.SetPritnStatus))
-        self.pdfGen_thread.start()
+        self.grouped_data.append([self.generalInformation,candidates])
+        print([self.generalInformation,candidates])
         
         
         

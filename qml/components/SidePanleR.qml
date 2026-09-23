@@ -253,21 +253,26 @@ Card{
         callback:()=>{
             console.log("printing")
                 let lastNumber =0
-                if(candidatesBackend.exceptionalCandidates.length >0){
-                    console.log("exeptional")
-                    printBackend.submitt(candidatesBackend.exceptionalCandidates,records.newCode,true)
                     lastNumber = records.newCode + candidatesBackend.exceptionalCandidates.length -1
-                }
-                else{
-                    printBackend.submitt(candidatesBackend.candidates,records.newCode,false)
-                    lastNumber = records.newCode + printBackend.printedCount -1
-                }
-                console.log("include")
-                console.log(printBackend.includeGrounged)
+                    printBackend.submitt()
 
                 records.newRecord([[dateTimeEnd.date,dateTimeEnd.time,lastNumber]])
                 candidatesBackend.applyGrounding(printBackend.includeGrounged)
             }
+    }
+        YButton{
+        visible:true
+        text:"إضافة"
+        spacing:"normal"
+        callback:()=>{
+            if(candidatesBackend.exceptionalCandidates.length >0){
+                    printBackend.add_group(candidatesBackend.exceptionalCandidates,records.newCode,true)
+                }
+            else{
+                    printBackend.add_group(candidatesBackend.candidates,records.newCode,false)
+
+            }
+        }
     }
     YButton{
         visible: candidatesBackend.exceptionalCandidates.length >0

@@ -249,6 +249,7 @@ Card {
                 candidatesBackend.applyGrounding(printBackend.includeGrounged)
             }
     }
+
     YButton{
         visible: candidatesBackend.exceptionalCandidates.length >0
         enabled: candidatesBackend.exceptionalCandidates.length >0

@@ -115,6 +115,10 @@ ApplicationWindow {
                 anchors.fill: parent
                 id : detailLoader
             }
+            Loader {
+                anchors.fill: parent
+                id : printLoader
+            }
 
 
         }
