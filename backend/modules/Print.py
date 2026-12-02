@@ -13,6 +13,7 @@ class Print(QObject):
     checklistCompletedSignal = Signal()  
     printedCountChanged = Signal()  
     printStatusChanged = Signal()  
+    noteChanged = Signal()  
     isItExpChanged = Signal()  
     # includGroundedChanged = Signal()  
     _printStatus = False
@@ -31,6 +32,7 @@ class Print(QObject):
         self._includeGrounded = False
         self._isItExp =False
         self._leaveType = ""
+        self._note = ""
         self._printedCount = 0
         self._checklistCompleted = self._dateTimeStart._dateTimechecked and self._dateTimeEnd._dateTimechecked
         super().__init__()
@@ -39,8 +41,16 @@ class Print(QObject):
     def printStatus(self):
         return self._printStatus
     
-
+    @Property(str, notify=noteChanged)  
+    def note(self):
+        return self._note
     
+    @note.setter
+    def note(self, value):
+        if self._note != value:
+            self._note = value
+            self.noteChanged.emit()
+
     @Property(bool, notify=checklistCompletedSignal)  
     def checklistCompleted(self):
         return self._checklistCompleted
@@ -150,7 +160,7 @@ class Print(QObject):
         # "leave_type":"إجازة نهاية الأسبوع ",
         "school":"المدرسة الوطنية للحماية المدنية",
 		"today":today,
-        "note":""
+        "note": f"ملاحظة: {self._note}" if self._note else "",
         # "note":"ملاحظة : الإلتحاق بالمدرسة الوطنية أيام الخميس والجمعة يكون على الساعة20:00 مساءا"
         # "note":"ملاحظة :على المعني الإلتحاق بمكان إجرائه للتربص التطبيقي يوم 2026/08/02 على 08:00 صباحا"
         }

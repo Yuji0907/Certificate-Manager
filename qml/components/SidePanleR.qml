@@ -26,9 +26,9 @@ Card{
         }
         anchors.margins:30
 
-    //Top section =====================================
-    // number and leave type
-    GridLayout{
+        //Top section =====================================
+        // number and leave type
+        GridLayout{
         width: parent.width
         rowSpacing:30
         columnSpacing:40
@@ -84,11 +84,17 @@ Card{
         YCombobox{
             Layout.fillWidth: true;        
             title:"نوع الإجازة"
-            comboList:["إجازة نهاية الأسبوع","إجازة إستثنائية"]
+            comboList:[
+            "إجازة نهاية الأسبوع",
+            "إجازة إستثنائية",
+            "إجازة نهاية المرحلة الأولى",
+            "إجازة نهاية المرحلة الثانية",
+            "إجازة نهاية المرحلة الثالثة",
+            ]
         }
         
     }
-
+        
     // ====================================
     // leave date and time
     Spacer {align:"right";spacing:20}
@@ -181,7 +187,7 @@ Card{
         }
     }
     Spacer {align:"right";spacing:10}
-// ======================================
+    // ======================================
     // =============
     //   filters
     // =============
@@ -232,7 +238,7 @@ Card{
             }
         }
     }
-// ==============================
+    // ==============================
 
     // =============
     // additional settings
@@ -264,14 +270,10 @@ Card{
         visible:true
         text:"إضافة"
         spacing:"normal"
+        enabled:printBackend.checklistCompleted && !printBackend.printStatus 
         callback:()=>{
-            if(candidatesBackend.exceptionalCandidates.length >0){
-                    printBackend.add_group(candidatesBackend.exceptionalCandidates,records.newCode,true)
-                }
-            else{
-                    printBackend.add_group(candidatesBackend.candidates,records.newCode,false)
+            noteDialog.open()
 
-            }
         }
     }
     YButton{
@@ -291,4 +293,87 @@ Card{
 
 
     }
+    Popup {
+    id: noteDialog
+    modal: true
+    focus: true
+    anchors.centerIn: Overlay.overlay
+    width: 700
+    padding: 20
+    closePolicy: Popup.CloseOnEscape
+
+    onOpened: {
+        noteField.text = ""
+        noteField.forceActiveFocus()
+    }
+
+    // same logic that used to be in the "إضافة" button
+    function addGroup() {
+        printBackend.note = noteField.text.trim()
+        if (candidatesBackend.exceptionalCandidates.length > 0) {
+            printBackend.add_group(candidatesBackend.exceptionalCandidates, records.newCode, true)
+        } else {
+            printBackend.add_group(candidatesBackend.candidates, records.newCode, false)
+        }
+        noteDialog.close()
+    }
+
+    background: Rectangle {
+        radius: 12
+        color: "white"
+        border.color: "#dddddd"
+    }
+
+    contentItem: ColumnLayout {
+        spacing: 15
+        LayoutMirroring.enabled: true
+        LayoutMirroring.childrenInherit: true
+
+        Text {
+            Layout.fillWidth: true
+            horizontalAlignment: Text.AlignRight
+            text: "إضافة ملاحظة"
+            font.pixelSize: 18
+            font.bold: true
+            color: Qt.rgba(0.21, 0.21, 0.21)
+        }
+
+        ScrollView {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 120
+            TextArea {
+                id: noteField
+                wrapMode: TextArea.Wrap
+                horizontalAlignment: Text.AlignRight
+                placeholderText: "اكتب الملاحظة هنا (اختياري)"
+                font.pixelSize: 14
+                background: Rectangle {
+                    radius: 8
+                    color: "#f5f5f5"
+                    border.color: noteField.activeFocus ? "#888" : "#ddd"
+                }
+            }
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 10
+            YButton {
+                text: "إضافة"
+                spacing: "normal"
+                callback: () => noteDialog.addGroup()
+            }
+            YButton {
+                text: "بدون ملاحظة"
+                spacing: "normal"
+                callback: () => { noteField.text = ""; noteDialog.addGroup() }
+            }
+            YButton {
+                text: "إلغاء"
+                spacing: "normal"
+                callback: () => noteDialog.close()
+            }
+        }
+    }
+}
 }
