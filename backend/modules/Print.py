@@ -132,12 +132,9 @@ class Print(QObject):
         open_new_file()
         self.SetPritnStatus()
         # self.pdfGen_thread = threading.Thread(target=lambda:generate_certeficates(self.preped_data,callback=self.SetPritnStatus))
-        print(self.grouped_data)
-        for group in self.grouped_data:
-            preped_data =group[1]
-            generalInformation = group[0] 
-            self.pdfGen_thread = threading.Thread(target=lambda:generate_certeficates(preped_data,generalInformation,callback=self.SetPritnStatus))
-            self.pdfGen_thread.start()
+        self.pdfGen_thread = threading.Thread(target=lambda:generate_certeficates(self.grouped_data,callback=self.SetPritnStatus))
+        self.pdfGen_thread.start()
+        self.grouped_data= []
 
     @Slot(list,int,int)
     def add_group(self,candidates,numbering,exceptional) :
@@ -148,6 +145,7 @@ class Print(QObject):
 		"start_time":self._dateTimeStart.time,
 		"end_date": self._dateTimeEnd.date,
 		"end_time":self._dateTimeEnd.time,
+        # "leave_type":"إجازة نهاية المرحلة الثالثة",  #<=====
         "leave_type":self.leaveType,  #<=====
         # "leave_type":"إجازة نهاية الأسبوع ",
         "school":"المدرسة الوطنية للحماية المدنية",
@@ -156,8 +154,8 @@ class Print(QObject):
         # "note":"ملاحظة : الإلتحاق بالمدرسة الوطنية أيام الخميس والجمعة يكون على الساعة20:00 مساءا"
         # "note":"ملاحظة :على المعني الإلتحاق بمكان إجرائه للتربص التطبيقي يوم 2026/08/02 على 08:00 صباحا"
         }
-        self.grouped_data.append([self.generalInformation,candidates])
-        print([self.generalInformation,candidates])
+        self.grouped_data.append([self.generalInformation,self.preped_data])
+        print([self.generalInformation,self.preped_data])
         
         
         

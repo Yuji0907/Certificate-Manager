@@ -82,14 +82,14 @@ Column {
                             width: grounded.implicitWidth + 25
                             height: grounded.implicitHeight + 10
                             radius: 50
-                            color: (display == 0) ? Theme.current.seccussLight : Theme.current.failLight
+                            color: (display == 0) ? Theme.current.seccussLight :(display == 2)? Theme.current.exeptionLight   : Theme.current.failLight 
 
                             Text {
                                 id: grounded
                                 anchors.centerIn: parent
-                                text: (display == 0) ? "مسمــوح" : "معاقب"
+                                text: (display == 0) ? "مسمــوح" :(display == 2)? "إجازة إستثنائية": "معاقب"
                                 font.pixelSize: 14
-                                color: (display == 0) ? Theme.current.seccuss : Theme.current.fail
+                                color: (display == 0) ? Theme.current.seccuss :(display == 2)? Theme.current.exeption  : Theme.current.fail
                             }
                             MouseArea {
                                 anchors.fill: parent
@@ -120,7 +120,10 @@ Column {
                                     let candidateId = candidatesData.data(candidatesData.index(row, 5), Qt.DisplayRole)
                                     console.log("id")
                                     console.log(candidateId)
-                                    candidatesBackend.select(candidateId,row)}
+                                    candidatesBackend.select(candidateId,row)
+                                    // candidatesBackend.grounding(candidateId, 2 )
+
+                                    }
                             }
 
                     

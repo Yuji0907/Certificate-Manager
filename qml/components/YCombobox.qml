@@ -40,6 +40,7 @@ RowLayout{
             
         onCurrentTextChanged:{ 
             printBackend.leaveType=currentText
+            print(printBackend.leaveType)
             candidatesBackend.resetSelection()
             candidatesBackend.refresh()
         }

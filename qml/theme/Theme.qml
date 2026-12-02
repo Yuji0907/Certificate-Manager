@@ -16,6 +16,8 @@ QtObject {
                                                 property color seccussLight: '#e5ffe5'
                                                         property color fail: '#f8615c'
                                                                 property color failLight: '#ffc8be'
+                                                        property color exeption: '#f8b45c'
+                                                                property color exeptionLight: '#ffe3be'
                                                                         property color surfaceCalenderSelected: '#c077a6ff'
                                                                                 property color surface: '#faf9f9ff'
                                                                                         property color transparent: '#00ffffff'

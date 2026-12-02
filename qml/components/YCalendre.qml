@@ -45,13 +45,27 @@ Card {
             return new Date(date.getFullYear(), date.getMonth()+1, 0).getDate()
         }
 
-        function setMonth (num){
-            let [day, month, year]= [currentDate.getDate(), currentDate.getMonth()+num, currentDate.getFullYear()]
+        function setMonth(num) {
+            const today = new Date();
 
-            if(month < new Date().getMonth())
-                month= currentDate.getMonth()
+            let month = currentDate.getMonth() + num;
+            let year = currentDate.getFullYear();
 
-            currentDate = new Date(year,month,day)
+            // Don't allow months before the current month
+            if (
+                year < today.getFullYear() ||
+                (year === today.getFullYear() && month < today.getMonth())
+            ) {
+                month = today.getMonth();
+                year = today.getFullYear();
+            }
+
+            const day =
+                month === today.getMonth() && year === today.getFullYear()
+                    ? today.getDate()
+                    : 1;
+
+            currentDate = new Date(year, month, day);
         }
 
         function getTheFirstDay(date){

@@ -71,6 +71,7 @@ def html(data,):
             >
                <b> {data}</b>
             </p>"""
+
 def flatten(page):
     for widget in page.widgets():
         page.delete_widget(widget)
@@ -91,32 +92,36 @@ def create_certificate(data):
     flatten(page)
     return doc
 
+
 def fill_general_information(general_information):
-    print("fill general")
     global template
     for w in  template[0].widgets():
         if w.field_name in general_information:
             template[0].insert_htmlbox(w.rect,html(general_information[w.field_name]),archive=archive)
             template[0].delete_widget(w)
-    print("finish fill general")
+
 
 outFile = fitz.open()
 def open_new_file():
     global outFile
     outFile = fitz.open()
 
-def generate_certeficates(data,general_information,output_path=SAVE_DIR,callback=None):
+def generate_certeficates(grouped_data,output_path=SAVE_DIR,callback=None):
     global outFile
-    print(general_information)
-    fill_general_information(general_information)
-    for item in data :
-        value = item["num"]
-        temp= "الرقم:"
-        temp+= str(value) 
-        temp+= f"م.و.ح.م/م.ت.ت/"
-        temp+= str(datetime.today().year) 
-        item["num"] = temp
-    
+    data=[]
+    for group in grouped_data:
+        generalInformation=None
+        candidate =group[1]
+        generalInformation = group[0] 
+        for item in candidate  :
+            value = item["num"]
+            temp= "الرقم:"
+            temp+= str(value) 
+            temp+= f"م.و.ح.م/م.ت.ت/"
+            temp+= str(datetime.today().year) 
+            item["num"] = temp
+            data.append(item| generalInformation)
+        
     for i in range(0,len(data),4):
         sections = []
         for candidate in data[i:i+4]:

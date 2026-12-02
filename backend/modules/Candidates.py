@@ -375,8 +375,6 @@ class CandidateBackend(QObject):
         self.db.execute_query(query,[slectedValue,id])
         self._exceptionalCandidates=self.getSelectedCandidates()
         self.exceptionalCandidatesChanged.emit()
-        print(self._exceptionalCandidates)
-
         if(self.searchValue ==  None):
             self.toggleExList()
         else:
@@ -387,6 +385,12 @@ class CandidateBackend(QObject):
 
             if len(self._exceptionalCandidates) == 0 :
                 self._toggleList = False
+
+
+
+
+
+                
                 self.toggleListChanged.emit()
 
 
