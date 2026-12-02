@@ -27,31 +27,29 @@ class Paper:
 
 
 
-class YpdfMerger():
-    width, height  = Paper.A4.LANDSCAPE
+class YpdfMerger:
+    width, height = Paper.A4.LANDSCAPE
 
-    positions  = [
-            fitz.Rect(0, 0, width/2, height/2),             # Top-left
-            fitz.Rect(width/2, 0, width, height/2),          # Top-right
-            fitz.Rect(0, height/2, width/2, height),          # Bottom-left
-            fitz.Rect(width/2, height/2, width, height),      # Bottom-right
-        ]
-    def __init__(self):
-        pass
+    positions = [
+        fitz.Rect(0, 0, width / 2, height / 2),            # top-left
+        fitz.Rect(width / 2, 0, width, height / 2),        # top-right
+        fitz.Rect(0, height / 2, width / 2, height),       # bottom-left
+        fitz.Rect(width / 2, height / 2, width, height),   # bottom-right
+    ]
 
-    #this function takes a list of pages and mergeThem
-    def merge_fromList(self,docs):
+    def new_sheet(self, out):
+        return out.new_page(width=self.width, height=self.height)
+
+    def place(self, sheet, index, src_doc):
+        sheet.show_pdf_page(self.positions[index], src_doc, 0)
+
+    # kept for compatibility
+    def merge_fromList(self, docs):
         output = fitz.open()
-        merged_page = output.new_page(width=self.width, height=self.height)
-        for j,doc in enumerate(docs):
-
-            merged_page.show_pdf_page(
-                self.positions[j],
-                doc,
-            )
+        sheet = self.new_sheet(output)
+        for j, doc in enumerate(docs):
+            self.place(sheet, j, doc)
         return output
-
-    
 
 
 # pdfG = YpdfMerger()
